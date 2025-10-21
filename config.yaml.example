@@ -1,0 +1,92 @@
+# Trading Bot Configuration File
+# Copy this file to config.yaml and fill in your settings
+
+# Exchange Configuration
+exchange: binance  # binance, alpaca, kraken, etc.
+testnet: true  # Use testnet/sandbox for testing
+api_key: YOUR_API_KEY_HERE
+api_secret: YOUR_API_SECRET_HERE
+
+# Trading Mode
+dry_run: true  # Set to false for live trading (BE VERY CAREFUL!)
+
+# Symbols to Trade
+symbols:
+  - BTC/USDT
+  - ETH/USDT
+  # Add more symbols as needed
+
+# Timeframes for Analysis
+timeframes:
+  - 15m  # 15 minutes
+  - 1h   # 1 hour
+  - 4h   # 4 hours
+  - 1d   # 1 day (optional)
+
+# Scan Interval
+scan_interval: 300  # Seconds between market scans (300 = 5 minutes)
+
+# Capital Management
+initial_capital: 10000  # Starting capital in quote currency
+risk_per_trade: 0.02  # Risk 2% of capital per trade
+max_position_size: 0.1  # Maximum 10% of capital per position
+max_portfolio_risk: 0.06  # Maximum 6% total portfolio risk
+max_drawdown: 0.20  # Stop trading if drawdown exceeds 20%
+
+# Risk Management
+min_risk_reward: 2.0  # Minimum risk/reward ratio
+use_trailing_stop: true
+trailing_stop_activation: 0.015  # Activate at 1.5% profit
+trailing_stop_distance: 0.01  # 1% trailing distance
+
+# Strategy Configuration
+strategy:
+  rsi_oversold: 30
+  rsi_overbought: 70
+  rsi_extreme_oversold: 20
+  rsi_extreme_overbought: 80
+  macd_min_histogram: 0
+  bb_extreme_threshold: 0.05
+  trend_strength_min: 20
+  min_confluence_score: 60  # Minimum score to take a trade (0-100)
+  volume_surge_threshold: 1.5
+
+# Indicator Configuration
+indicators:
+  ma_periods: [20, 50, 100, 200]
+  ema_periods: [9, 21, 50, 100]
+  macd:
+    fast: 12
+    slow: 26
+    signal: 9
+  rsi_period: 14
+  stochastic:
+    k_period: 14
+    d_period: 3
+  bollinger:
+    period: 20
+    std_dev: 2
+  atr_period: 14
+
+# Logging Configuration
+log_level: INFO  # DEBUG, INFO, WARNING, ERROR
+log_file: logs/trading_bot.log
+log_dir: ./logs
+save_decisions: true  # Save detailed decision logs
+
+# Exit Behavior
+close_on_exit: false  # Close all positions when bot stops
+
+# Notifications (Optional - implement via webhooks/API)
+notifications:
+  enabled: false
+  webhook_url: ""  # Discord/Slack webhook URL
+  notify_on_trade: true
+  notify_on_error: true
+
+# Backtesting Configuration
+backtest:
+  commission: 0.001  # 0.1% commission
+  slippage: 0.0005  # 0.05% slippage
+  start_date: "2023-01-01"
+  end_date: "2024-01-01"
